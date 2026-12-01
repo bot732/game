@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>篝火商人 · Campfire Merchant</title>
+<link rel="stylesheet" href="merchant.css">
+</head>
+<body>
+<div class="camp">
+  <div class="campfire">
+    <div class="fire-glow"></div>
+    <div class="fire">
+      <span class="flame f1"></span>
+      <span class="flame f2"></span>
+      <span class="flame f3"></span>
+      <span class="flame f4"></span>
+      <span class="ember e1"></span>
+      <span class="ember e2"></span>
+    </div>
+    <div class="logs"><span class="log a"></span><span class="log b"></span></div>
+    <div class="fire-light"></div>
+  </div>
+
+  <div class="merchant-stage">
+    <img class="merchant-img" src="assets/merchant.png" alt="篝火商人">
+    <div class="merchant-shadow"></div>
+  </div>
+
+  <div class="merchant-say" id="merchantSay">
+    <span class="say-name">商人</span>
+    <span class="say-text" id="sayText">「活着走到这儿，算你有胆。掏钱吧，我的货，配得上你的命。」</span>
+  </div>
+
+  <div class="stall-head">
+    <span class="sh-line"></span>
+    <span class="sh-title">摊 位 陈 列</span>
+    <span class="sh-line"></span>
+  </div>
+  <div class="stall" id="stall"></div>
+
+  <div class="player-bar">
+    <div class="pb-slot"><label>金币</label><strong class="pb-gold" id="pbGold">0</strong></div>
+    <div class="pb-slot"><label>生命</label><strong class="pb-hp" id="pbHp">100 / 100</strong></div>
+    <div class="pb-slot"><label>护甲</label><strong class="pb-armor" id="pbArmor">0</strong></div>
+    <div class="pb-slot"><label>已购</label><strong class="pb-owned" id="pbOwned">0</strong></div>
+  </div>
+
+  <div class="actions">
+    <button class="cta cta-ghost" id="leaveBtn">离开篝火</button>
+  </div>
+
+  <div class="toast" id="toast"></div>
+</div>
+<script src="merchant.js"></script>
+</body>
+</html>

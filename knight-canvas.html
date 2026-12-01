@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<title>骑士挥剑 · 4帧精灵表</title>
+<style>
+  html, body {
+    margin: 0;
+    height: 100%;
+    background: #16161f;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  canvas {
+    display: block;
+    width: 1200px;
+    height: 900px;
+    max-width: 100vw;
+    max-height: 100vh;
+    image-rendering: pixelated;
+    image-rendering: crisp-edges;
+  }
+</style>
+</head>
+<body>
+<canvas id="gameCanvas"></canvas>
+<script>
+const canvas = document.getElementById('gameCanvas');
+const ctx = canvas.getContext('2d');
+ctx.imageSmoothingEnabled = false;
+canvas.width = 400;
+canvas.height = 300;
+
+const SCALE = 1;
+
+const player = {
+  x: canvas.width / 2 - 16 * SCALE,
+  y: canvas.height / 2 - 16 * SCALE,
+  w: 32,
+  h: 32,
+  frame: 0,
+  timer: 0,
+  speed: 8
+};
+
+let attackSheet = new Image();
+let sheetReady = false;
+attackSheet.onload = () => { sheetReady = true; };
+attackSheet.src = 'assets/knight_attack_sheet.png';
+
+const frameCount = 4;
+
+function update() {
+  player.timer += 1;
+  if (player.timer >= player.speed) {
+    player.timer = 0;
+    player.frame += 1;
+    if (player.frame >= frameCount) player.frame = 0;
+  }
+}
+
+function draw() {
+  ctx.fillStyle = "#222233";
+  ctx.fillRect(0, 0, canvas.width, canvas.height);
+  if (!sheetReady) return;
+  ctx.drawImage(
+    attackSheet,
+    player.frame * 32,
+    0,
+    32,
+    32,
+    player.x,
+    player.y,
+    32 * SCALE,
+    32 * SCALE
+  );
+}
+
+function gameLoop() {
+  update();
+  draw();
+  requestAnimationFrame(gameLoop);
+}
+gameLoop();
+</script>
+</body>
+</html>

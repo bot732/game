@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title> 像素轮回 PIXEL LOOP </title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="scene">
+    <div class="lights">
+      <span></span><span></span><span></span><span></span><span></span>
+      <span></span><span></span><span></span><span></span><span></span>
+    </div>
+
+    <header class="cabinet-top">
+      <h1 class="title">PIXEL<span>LOOP</span></h1>
+      <p class="subtitle">像素轮回 · 无尽割草</p>
+    </header>
+
+    <main class="cabinet">
+      <div class="stage-table">
+        <aside class="left-deck">
+          <section class="hud">
+            <div class="stat">
+              <label>波次 Wave</label>
+              <strong id="floorVal">第 1 波</strong>
+            </div>
+            <div class="stat">
+              <label>金币 Gold</label>
+              <strong id="goldVal" class="gold">0</strong>
+            </div>
+          </section>
+
+          <section class="reels-frame">
+            <div class="payline"></div>
+            <div class="reels" id="reels">
+              <div class="reel" data-reel="0"><div class="strip"></div></div>
+              <div class="reel" data-reel="1"><div class="strip"></div></div>
+              <div class="reel" data-reel="2"><div class="strip"></div></div>
+              <div class="reel" data-reel="3"><div class="strip"></div></div>
+              <div class="reel" data-reel="4"><div class="strip"></div></div>
+            </div>
+            <div class="payline-glow" id="paylineGlow"></div>
+            <div class="free-badge" id="freeBadge">免费射击</div>
+            <div class="gold-rain" id="goldRain"></div>
+            <div class="flash-sweep" id="flashSweep"></div>
+          </section>
+
+          <section class="deck-actions">
+            <button class="btn btn-spin" id="spinBtn">
+              <span class="btn-label">装填射击</span>
+              <span class="btn-sub">FIRE</span>
+            </button>
+            <button class="btn btn-auto" id="autoBtn">
+              <span class="btn-label">自动转动轮盘</span>
+              <span class="btn-sub">AUTO SPIN</span>
+            </button>
+          </section>
+
+          <section class="bet-row" id="betRow">
+            <div class="bet-head">
+              <span class="bet-title">押注 STAKES</span>
+              <span class="bet-hint" id="betHint">押得越狠，赢面越猛 —— 输掉就真花钱</span>
+            </div>
+            <div class="bet-chips" id="betChips">
+              <button class="bet-chip active" data-bet="1">
+                <span class="bc-name">保守</span>
+                <span class="bc-mult">不押 · x1</span>
+              </button>
+              <button class="bet-chip" data-bet="2">
+                <span class="bc-name">稳健</span>
+                <span class="bc-mult">押 35% · x1.9</span>
+              </button>
+              <button class="bet-chip risk" data-bet="3">
+                <span class="bc-name">梭哈</span>
+                <span class="bc-mult">押 90% · x4.2</span>
+              </button>
+            </div>
+          </section>
+
+          <section class="heat-row">
+            <div class="heat-ctrl">
+              <button class="heat-btn" id="heatDown" aria-label="降低危险度">−</button>
+              <div class="heat-display">
+                <span class="heat-label">危险度 HEAT</span>
+                <span class="heat-val" id="heatVal">x1.00</span>
+              </div>
+              <button class="heat-btn" id="heatUp" aria-label="提升危险度">+</button>
+            </div>
+            <p class="heat-hint" id="heatHint">危险度越高，火力与金币收益越高，但失败会损失金币。</p>
+          </section>
+
+          <section class="combo-bar">
+            <span class="combo-label">连击</span>
+            <div class="combo-track"><div class="combo-fill" id="comboFill"></div></div>
+            <span class="combo-val" id="comboVal">x1.0</span>
+          </section>
+
+          <section class="deck-msg">
+            <p id="message">装填射击，命中列即造成伤害。无尽敌人源源不断，尽情割草吧！</p>
+          </section>
+
+          <section class="deck-draft" id="draftOverlay">
+            <div class="deck-draft-head">
+              <span class="deck-draft-title">第 <b id="draftFloor">2</b> 波 奖励！</span>
+              <span class="deck-draft-sub">选一项强化，持续本局</span>
+            </div>
+            <div class="draft-grid" id="draftGrid"></div>
+            <div class="deck-draft-actions">
+              <button class="btn btn-ghost small" id="draftReroll">重抽</button>
+              <button class="btn btn-spin small" id="draftNextBtn">
+                <span class="btn-label">继续割草</span>
+                <span class="btn-sub">GO</span>
+              </button>
+            </div>
+          </section>
+
+          <section class="deck-event" id="deckEvent">
+            <div class="deck-event-empty" id="deckEventEmpty">
+              <span class="de-icon">?</span>
+              <p>随机事件将在这里出现</p>
+            </div>
+            <div class="deck-event-body" id="deckEventBody"></div>
+          </section>
+
+          <section class="table">
+            <h2>本层构筑 Build</h2>
+            <ul class="build-list" id="buildList"></ul>
+          </section>
+
+          <section class="table">
+            <h2>持有遗物 Relics</h2>
+            <ul class="relic-list" id="relicList"></ul>
+          </section>
+
+          <section class="table upgrade-panel" id="upgradePanel">
+            <h2 class="up-title">金币升级 <em class="up-gold">持有 <b id="upgradeGoldVal">0</b> 金</em></h2>
+            <div class="upgrade-grid" id="upgradeGrid"></div>
+            <p class="upgrade-hint">金币来之不易 · 每级花费递增 · 幸运度最贵</p>
+          </section>
+
+          <section class="table">
+            <h2>剑谱 Paytable</h2>
+            <ul class="paytable sword-table" id="paytable"></ul>
+          </section>
+
+          <div class="skill-entry">
+            <button class="btn btn-ghost wide" id="skillOpenBtn">技能树 · 永久成长</button>
+          </div>
+        </aside>
+
+        <section class="right-stage">
+          <div class="stage-top">
+            <div class="stat stat-inline">
+              <label>火力 Chips</label>
+              <strong id="chipsVal">0</strong>
+            </div>
+            <div class="stat stat-inline">
+              <label>本波击杀</label>
+              <strong id="goalVal">0/3</strong>
+            </div>
+            <div class="stage-name" id="stageName">苔石峡谷 · 第 1 波</div>
+          </div>
+
+          <div class="progress">
+            <div class="progress-fill" id="progressFill"></div>
+          </div>
+
+          <section class="battlefield" id="battlefield">
+            <div class="bf-scene" id="bfScene"></div>
+            <div class="bf-ground" id="bfGround"></div>
+            <div class="bf-enemies" id="bfEnemies"></div>
+            <div class="bf-ghosts" id="bfGhosts"></div>
+            <div class="bf-hero" id="bfHero">
+              <div class="hero-sprite" id="heroSprite">
+                <canvas class="hero-canvas" id="heroCanvas" width="64" height="64"></canvas>
+              </div>
+              <div class="hero-hpbar" id="heroHpBar">
+                <div class="hero-hp-fill" id="heroHpFill"></div>
+                <span class="hero-hp-txt" id="heroHpTxt">HP 100/100</span>
+              </div>
+              <div class="hero-armor"><span id="heroArmorPips"></span></div>
+            </div>
+            <div class="bf-projectiles" id="bfProjectiles"></div>
+            <div class="bf-muzzle" id="bfMuzzle"></div>
+            <div class="bf-damage" id="bfDamage"></div>
+            <div class="bf-kills" id="bfKills"></div>
+          </section>
+
+          <section class="skill-bar">
+            <label class="skill-bar-label">出战技能</label>
+            <div class="skill-slot-row" id="skillSlotRow"></div>
+          </section>
+        </section>
+      </div>
+    </main>
+
+    <div class="lights">
+      <span></span><span></span><span></span><span></span><span></span>
+      <span></span><span></span><span></span><span></span><span></span>
+    </div>
+  </div>
+
+  <div class="deck-modal" id="eventOverlay">
+    <div class="modal pixel-frame">
+      <h2 class="modal-title"><span id="eventTitle">事件</span></h2>
+      <p class="modal-sub" id="eventDesc"></p>
+      <div class="draft-grid" id="eventGrid"></div>
+    </div>
+  </div>
+
+  <div class="deck-modal" id="shopOverlay">
+    <div class="modal pixel-frame">
+      <h2 class="modal-title">流浪商人</h2>
+      <p class="modal-sub">金币 <b id="shopGold">0</b> · 每样商品限购一次，错过不再补货</p>
+      <div class="draft-grid" id="shopGrid"></div>
+      <button class="btn btn-ghost wide" id="shopSkipBtn">不买，直接离开</button>
+    </div>
+  </div>
+
+  <div class="deck-modal" id="autoResultOverlay">
+    <div class="modal pixel-frame">
+      <h2 class="modal-title">连抽结算</h2>
+      <p class="modal-sub" id="autoResultSub">本批射击结果</p>
+      <div class="auto-result-list" id="autoResultList"></div>
+      <div class="auto-result-sum" id="autoResultSum"></div>
+      <button class="btn btn-spin small" id="autoResultCloseBtn">
+        <span class="btn-label">确认</span>
+        <span class="btn-sub">OK</span>
+      </button>
+    </div>
+  </div>
+
+  <div class="overlay start-overlay show" id="startOverlay">
+    <div class="modal start-modal pixel-frame">
+      <h2 class="modal-title">像素轮回</h2>
+      <p class="modal-sub">PIXEL LOOP · 无尽割草老虎机</p>
+      <ul class="start-rules">
+        <li><b>转动轮盘</b>装填射击，对齐的符号决定火力</li>
+        <li>敌人从<b>右侧</b>源源不断压来，一路割草到底</li>
+        <li>随机事件只会出现在<b>左侧</b>，不打断战斗</li>
+      </ul>
+      <button class="btn btn-spin start-btn" id="startBtn">
+        <span class="btn-label">开始游戏</span>
+        <span class="btn-sub">START</span>
+      </button>
+    </div>
+  </div>
+
+  <div class="overlay" id="skillOverlay">
+    <div class="modal modal-wide pixel-frame">
+      <h2 class="modal-title">技能树</h2>
+      <p class="modal-sub">用<b>天赋点 TP</b> 购买永久强化，跨远征保留。剩余：<span id="tpVal">0</span> TP · 金币：<span id="skillGoldVal">0</span></p>
+      <div class="branch-tabs" id="branchTabs"></div>
+      <div class="skill-tree" id="skillTree"></div>
+      <button class="btn btn-ghost wide" id="skillCloseBtn">返回游戏</button>
+    </div>
+  </div>
+
+  <div class="overlay" id="gameOverOverlay">
+    <div class="modal pixel-frame">
+      <h2 class="modal-title danger">远征终结</h2>
+      <p class="modal-sub" id="gameOverText"></p>
+      <div class="summary" id="summary"></div>
+      <button class="btn btn-spin small" id="rebirthBtn">
+        <span class="btn-label">再次远征</span>
+        <span class="btn-sub">REBIRTH</span>
+      </button>
+    </div>
+  </div>
+
+  <div class="campfire-overlay" id="campfireOverlay">
+    <div class="cf-box">
+      <div class="cf-fire"><div class="cf-particles" id="campfireParticles"></div>
+        <span class="cff a"></span><span class="cff b"></span><span class="cff c"></span>
+      </div>
+      <h3 class="cf-title">篝火营地</h3>
+      <p class="cf-sub">火光映着你的铠甲。此处可以喘息，也可以做点买卖。</p>
+      <div class="cf-choices">
+        <button class="cf-choice" id="cfMerchant">
+          <span class="cfc-name">拜访商人</span>
+          <span class="cfc-desc">买卖武器、护甲与幸运道具</span>
+        </button>
+        <button class="cf-choice" id="cfRest">
+          <span class="cfc-name">就地休整</span>
+          <span class="cfc-desc">恢复 50% 生命值</span>
+        </button>
+        <button class="cf-choice ghost" id="cfSkip">
+          <span class="cfc-name">直接离开</span>
+          <span class="cfc-desc">继续前进</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <div class="jackpot-burst" id="jackpotBurst">
+    <div class="jb-rays"></div>
+    <div class="jb-core">
+      <div class="jb-title" id="jbTitle">JACKPOT</div>
+      <div class="jb-sub" id="jbSub"></div>
+      <div class="jb-count" id="jbCount"></div>
+    </div>
+    <div class="jb-shock"></div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+  <div class="chip-stream" id="chipStream"></div>
+  <div class="confetti" id="confetti"></div>
+
+  <script src="script.js"></script>
+</body>
+</html>
